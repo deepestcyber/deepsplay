@@ -5,6 +5,12 @@ releases are tagged `vX.Y.Z` (see [docs/deployment.md](docs/deployment.md)).
 
 ## Unreleased
 
+## 0.6.1 – 2026-12-04
+
+The rotation no longer repeats a page after an interruption. No changes are
+needed for existing setups. Screens load the new shell on their own when
+they reconnect after the update.
+
 - After an override or an interrupt, the rotation goes on with the next
   page instead of showing the page it cut off again, as if that page had
   ended (ADR 38).
