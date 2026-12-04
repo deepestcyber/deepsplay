@@ -5,6 +5,10 @@ releases are tagged `vX.Y.Z` (see [docs/deployment.md](docs/deployment.md)).
 
 ## Unreleased
 
+- After an override or an interrupt, the rotation goes on with the next
+  page instead of showing the page it cut off again, as if that page had
+  ended (ADR 38).
+
 ## 0.6.0 – 2026-11-13
 
 Random rotation without quick repeats, and tools for developing pages. No

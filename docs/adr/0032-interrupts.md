@@ -13,6 +13,10 @@ Amends [9](0009-rotation-in-the-browser.md),
 Amended by [33](0033-interrupts-over-mqtt.md): interrupts can also be
 started by MQTT messages.
 
+Amended by [38](0038-rotation-moves-on-after-an-interruption.md): a
+rotation page cut off by an interrupt counts as done; the rotation goes on
+with the next page.
+
 ## Context
 
 Overrides (ADR 25) interrupt the rotation at times known in advance. Some

@@ -155,8 +155,8 @@ matches if any does:
 - Seconds are optional (`"11:59:30"`); screens then check at every full
   second instead of every full minute. They are as precise as the screens'
   clocks, so keep those synchronised (NTP).
-- An override starts at once when its window opens, and the rotation
-  continues with the interrupted page when it ends. Of several active ones,
+- An override starts at once when its window opens; when it ends, the
+  rotation continues with the page after the one it cut off. Of several active ones,
   the highest `priority` wins, the first of equal ones. A parameter with
   `from = "duration"` gets the remaining time of the window. Pinned pages
   ignore overrides.
@@ -314,8 +314,7 @@ when the display time is over, whichever comes first.
   If that is the same page (one active page, a pinned page, the `when_empty`
   page), it is loaded again and starts fresh.
 - Override: it ends on this screen until its window closes; a lower override
-  that is still active, or the rotation with the interrupted page, comes
-  back.
+  that is still active, or the rotation with the next page, comes back.
 - A page is shown at least 2 seconds after it has faded in; an earlier
   `done()` takes effect then. A page calling `done()` at once is shown for
   2 seconds at a time.
@@ -543,8 +542,8 @@ On the screen:
   priority is equal or higher. An override that an interrupt replaced comes
   back afterwards while its window is open.
 - When an interrupt ends (its duration, `Deepsplay.done()`, `DELETE`), the
-  screen shows the highest active override, or the rotation with the
-  interrupted page.
+  screen shows the highest active override, or the rotation with the page
+  after the one the interrupt cut off.
 - Interrupts are events: a screen that is not connected at that moment, or
   reconnects or reloads, never sees it. They suit things that matter now,
   not states that last.

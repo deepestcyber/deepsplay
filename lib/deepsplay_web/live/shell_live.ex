@@ -305,7 +305,7 @@ defmodule DeepsplayWeb.ShellLive do
       // among the pages active at that moment. With none active, the plan's
       // empty page is shown, or a black screen. Overrides interrupt the
       // rotation while their windows are active; afterwards it continues with
-      // the interrupted page. The hook checks at every full minute, or every
+      // the page after the one they cut off (ADR 38). The hook checks at every full minute, or every
       // full second while a window of the plan has seconds (ADR 30).
       //
       // A page can end its display time with Deepsplay.done() (ADR 31): the
@@ -320,8 +320,9 @@ defmodule DeepsplayWeb.ShellLive do
       // its duration from its arrival, until done() or interrupt_end. An
       // override that opens meanwhile with equal or higher priority drops it.
       // Afterwards the screen shows what ADR 25 gives: the highest active
-      // override, or the rotation with the interrupted page. Nothing about
-      // interrupts survives a reload.
+      // override, or the rotation. A rotation page cut off by an override or
+      // an interrupt counts as done: the rotation goes on with the next page
+      // (ADR 38). Nothing about interrupts survives a reload.
       //
       // Random rotation (ADR 37) leaves out the entries picked within the
       // last no_repeat_entries picks and the files picked within the last
@@ -586,18 +587,18 @@ defmodule DeepsplayWeb.ShellLive do
             return true
           }
 
-          if (this.mode === "override") this.resume(now)
+          if (this.mode === "override") this.resume()
           return false
         },
 
-        // Continues the rotation with the interrupted page, with a fresh
-        // display time.
-        resume(now) {
+        // Continues the rotation after an override or interrupt with the page
+        // after the one it cut off, as if that page had ended (ADR 38). The
+        // frame shows something else, so even the same page is loaded again.
+        resume() {
           this.mode = "rotation"
           this.overrideIndex = -1
-          const page = this.plan.pages[this.resumeIndex]
-          if (page && active(page.when, now)) this.showPage(this.resumeIndex)
-          else this.showNext()
+          if (this.resumeIndex >= 0) this.index = this.resumeIndex
+          this.showNext(true)
         },
 
         // The priority of what an override or interrupt shows, or null.
@@ -650,7 +651,7 @@ defmodule DeepsplayWeb.ShellLive do
             this.overrideIndex = current
             this.display(this.overrideUrl(overrides[current], now), () => {})
           } else {
-            this.resume(now)
+            this.resume()
           }
         },
 

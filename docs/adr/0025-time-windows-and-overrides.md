@@ -22,6 +22,10 @@ Amended by [32](0032-interrupts.md): interrupts replace overrides of equal or
 lower priority, and overrides opening during an interrupt replace it the same
 way; overrides among themselves are unchanged.
 
+Amended by [38](0038-rotation-moves-on-after-an-interruption.md): a
+rotation page cut off by an override counts as done; the rotation goes on
+with the next page.
+
 ## Context
 
 Some pages belong to certain times only: a night page from 22:00 to 06:00,
